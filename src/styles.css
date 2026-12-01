@@ -2,6 +2,7 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/source-code-pro";
+@import "@fontsource-variable/cormorant";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -20,10 +21,9 @@ body {
 }
 
 @theme inline {
-  --font-heading: var(--font-sans);
+  --font-heading: 'Cormorant Variable', serif;
   --font-sans: 'Source Code Pro Variable', ui-monospace, monospace;
   --font-mono: 'Source Code Pro Variable', ui-monospace, monospace;
-  --color-cyan: var(--cyan);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -42,7 +42,7 @@ body {
   --color-card: var(--card);
   --color-foreground: var(--foreground);
   --color-background: var(--background);
-  /* Terminal: hard corners everywhere. */
+  /* Corners are cut, not rounded (see --cut). */
   --radius-sm: 0;
   --radius-md: 0;
   --radius-lg: 0;
@@ -53,33 +53,79 @@ body {
 }
 
 /*
- * Palette: near-black screen, phosphor-white text, cyan as the main accent
- * (--primary) and electric violet as the second (--secondary).
- * Flat on purpose: no glass, blur, glow, shadows or depth.
+ * Design system: overcast city at dusk, with cybersigil ornament.
+ *
+ * - Ground: charcoal, an overcast grey haze above, faint mako glow below.
+ * - Surfaces: gunmetal windows with a polished-silver edge and two cut
+ *   corners (top-left, bottom-right). No rounded corners, no drop shadows.
+ * - Type: Cormorant capitals for titles, small spaced mono capitals for
+ *   labels, mono for body.
+ * - Colour: greyscale and silver. Mako green is the only hue, kept for
+ *   "live" things: the current item, focus, progress, selection.
+ * - Ornament: the four-point sigil star, the thorn pointer, and the sigil
+ *   pieces in src/components/sigil.tsx.
  */
 :root {
-  --violet: #a07cff;
-  --cyan: #2ee6ff;
+  --silver: #eceef0;
+  --mako: #74e8bd;
 
-  --background: #070707;
-  --foreground: #e8e8e3;
-  --card: #0d0d0d;
-  --card-foreground: #e8e8e3;
-  --popover: #0d0d0d;
-  --popover-foreground: #e8e8e3;
-  --primary: var(--cyan);
-  --primary-foreground: #070707;
-  --secondary: var(--violet);
-  --secondary-foreground: #070707;
-  --muted: #151515;
-  --muted-foreground: #7a7a74;
-  --accent: #151515;
-  --accent-foreground: #e8e8e3;
-  --destructive: #ff5c5c;
-  --border: #262626;
-  --input: #262626;
-  --ring: var(--cyan);
+  --background: #090a0b;
+  --foreground: #d8dbde;
+  --card: #141618;
+  --card-foreground: #d8dbde;
+  --popover: #141618;
+  --popover-foreground: #d8dbde;
+  --primary: var(--silver);
+  --primary-foreground: #090a0b;
+  --secondary: var(--mako);
+  --secondary-foreground: #090a0b;
+  --muted: #131517;
+  --muted-foreground: #8b9095;
+  --accent: #1c1f22;
+  --accent-foreground: #ffffff;
+  --destructive: #e05a5a;
+  --border: #2a2d31;
+  --input: #2a2d31;
+  --ring: var(--mako);
   --radius: 0;
+
+  /* Size of the cut corners on windows and buttons. */
+  --cut: 12px;
+  /* Motion: strong ease-out for things responding to the user, ease-in-out
+     for things moving across the screen. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  /* Window fill: gunmetal falling to black. */
+  --window: linear-gradient(160deg, #23272b 0%, #16191b 40%, #0e1011 75%, #0b0c0d 100%);
+  /* Polished sterling: several sharp light bands, like a lit silver ring. */
+  --chrome: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #e9ebf0 22%,
+    #8c8f99 46%,
+    #4b4d55 52%,
+    #f6f7fa 60%,
+    #c3c6ce 78%,
+    #ffffff 90%,
+    #9ea1aa 100%
+  );
+  /* Brushed silver for solid buttons: the ring's light bands without its dark
+     core, so dark text stays readable across the whole face. */
+  --chrome-button: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #e6e8ec 40%,
+    #c3c7ce 50%,
+    #eceef1 62%,
+    #d3d6db 100%
+  );
+  /* The same metal, run diagonally, for frame edges. */
+  --chrome-edge: linear-gradient(135deg, #f4f5f7, #6c7078 28%, #d9dce1 50%, #4c4f56 74%, #c9ccd2);
+  --hairline: linear-gradient(90deg, transparent, #6d7277 18%, #e8eaec 50%, #6d7277 82%, transparent);
+  /* Four-point sigil star, and a barbed thorn for pointers. Used as masks so
+     they take whatever fill sits behind them. */
+  --sigil: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0C12.5 7.2 16.8 11.5 24 12 16.8 12.5 12.5 16.8 12 24 11.5 16.8 7.2 12.5 0 12 7.2 11.5 11.5 7.2 12 0Z'/%3E%3C/svg%3E");
+  --thorn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M24 12 10 7.2l2.2 3.6L1 8.6 5 12l-4 3.4 11.2-2.2L10 16.8Z'/%3E%3C/svg%3E");
 }
 
 @layer base {
@@ -89,64 +135,273 @@ body {
   html {
     @apply font-sans;
     color-scheme: dark;
+    overflow-x: clip;
+    scrollbar-color: #3a3e43 transparent;
+    /* No grey flash on tap; every control has its own :active state. */
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply bg-background text-foreground antialiased;
+    @apply text-foreground antialiased;
     font-size: 14px;
+    line-height: 1.65;
+    background-color: var(--background);
+  }
+  /* Sky and mako glow on a fixed layer of their own. Cheaper than
+     background-attachment: fixed, which repaints on every scroll and is
+     ignored on iOS. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(70rem 40rem at 50% -15%, rgb(170 178 186 / 0.12), transparent 70%),
+      radial-gradient(60rem 30rem at 50% 115%, rgb(116 232 189 / 0.07), transparent 70%);
+  }
+  /* Controls fire on tap without waiting to rule out a double-tap zoom. */
+  a,
+  button,
+  summary {
+    touch-action: manipulation;
   }
   ::selection {
-    background: var(--primary);
+    background: var(--secondary);
     color: var(--background);
   }
   :focus-visible {
-    outline: 1px dashed var(--primary);
+    outline: 1px solid var(--secondary);
     outline-offset: 3px;
   }
 }
 
-/* ---------- CRT surface: scanlines + grain, flat overlay ---------- */
-.crt::before,
-.crt::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 50;
+/* ---------- Type ---------- */
+
+/* Small spaced-out capitals for labels, menus and meta text. */
+@utility font-label {
+  font-family: 'Source Code Pro Variable', ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
 }
-.crt::before {
-  background: repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent 2px,
-    rgb(0 0 0 / 0.28) 2px,
-    rgb(0 0 0 / 0.28) 3px
-  );
-}
-.crt::after {
-  opacity: 0.07;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+/* Thin, wide-set serif capitals for titles. */
+@utility font-display {
+  font-family: 'Cormorant Variable', serif;
+  letter-spacing: 0.08em;
 }
 
-/* ---------- Blinking block cursor ---------- */
-.cursor {
-  display: inline-block;
-  width: 0.6em;
-  height: 1.1em;
-  margin-left: 0.15em;
-  vertical-align: text-bottom;
-  background: var(--primary);
-  animation: blink 1.05s steps(1) infinite;
+/* Polished-silver lettering. Add .glint for a light passing across it. */
+.chrome {
+  background:
+    linear-gradient(105deg, transparent 42%, rgb(255 255 255 / 0.95) 50%, transparent 58%) -150% 0 / 60% 100% no-repeat,
+    var(--chrome);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
-@keyframes blink {
-  50% {
-    opacity: 0;
+.glint {
+  animation: glint 9s ease-in-out 1.2s infinite;
+}
+@media (hover: hover) and (pointer: fine) {
+  .glint:hover {
+    animation-duration: 1.4s;
+    animation-delay: 0s;
+  }
+}
+@keyframes glint {
+  0% {
+    background-position: -150% 0, 0 0;
+  }
+  18%,
+  100% {
+    background-position: 250% 0, 0 0;
   }
 }
 
-/* ---------- RGB-split glitch ----------
- * Usage: <span class="glitch" data-text="SAME TEXT">SAME TEXT</span>
- * Sits still most of the time, tears briefly every few seconds and on hover.
- */
+/* ---------- Marks ---------- */
+
+/* <span class="sigil size-3" aria-hidden></span> */
+.sigil {
+  display: inline-block;
+  flex-shrink: 0;
+  background: var(--chrome);
+  mask: var(--sigil) center / contain no-repeat;
+}
+/* The live variant: mako, for the current or active thing. */
+.sigil-live {
+  background: var(--secondary);
+  filter: drop-shadow(0 0 4px rgb(116 232 189 / 0.7));
+}
+/* Barbed thorn pointer that nudges like a menu cursor. */
+.pointer {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 1rem;
+  height: 0.75rem;
+  background: var(--chrome);
+  mask: var(--thorn) center / contain no-repeat;
+  animation: nudge 0.8s steps(2) infinite;
+}
+@keyframes nudge {
+  50% {
+    transform: translateX(2px);
+  }
+}
+
+/* ---------- Window: gunmetal, silver edge, two cut corners ---------- */
+@utility panel {
+  position: relative;
+  isolation: isolate;
+  background: var(--chrome-edge);
+  clip-path: polygon(
+    var(--cut) 0,
+    100% 0,
+    100% calc(100% - var(--cut)),
+    calc(100% - var(--cut)) 100%,
+    0 100%,
+    0 var(--cut)
+  );
+  /* The fill sits 1px inside the edge, cut to match. */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 1px;
+    z-index: -1;
+    background: var(--window);
+    clip-path: polygon(
+      calc(var(--cut) - 0.5px) 0,
+      100% 0,
+      100% calc(100% - var(--cut) + 0.5px),
+      calc(100% - var(--cut) + 0.5px) 100%,
+      0 100%,
+      0 calc(var(--cut) - 0.5px)
+    );
+  }
+}
+/* Window header: label, a silver hairline, and a star at the end. */
+.panel-title {
+  @apply font-label flex items-center gap-3 px-5 pt-4 pb-2 text-muted-foreground;
+}
+.panel-title::after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, #5a5f64, transparent);
+}
+
+/* ---------- Buttons ---------- */
+@utility btn {
+  @apply font-label relative isolate inline-flex items-center justify-center gap-2 px-5 py-2.5 select-none;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  transition:
+    transform 160ms var(--ease-out),
+    color 150ms ease,
+    filter 150ms ease;
+  /* Pressed: a small give, answering the moment the finger lands. */
+  &:active {
+    transform: scale(0.97);
+  }
+  /* clip-path would cut off an outline, so the focus ring is drawn inside. */
+  &:focus-visible {
+    outline: none;
+  }
+  &:focus-visible::after {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border: 1px solid var(--secondary);
+    clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+    pointer-events: none;
+  }
+}
+/* Primary: solid brushed silver. */
+.btn-primary {
+  background: var(--chrome-button);
+  color: #0b0c0d;
+  font-weight: 600;
+}
+/* Ghost: dark fill inside a thin silver edge (same trick as .panel). */
+.btn-ghost {
+  @apply panel;
+  --cut: 8px;
+  color: var(--foreground);
+}
+.btn-ghost::before {
+  transition: background 150ms ease;
+}
+.btn-ghost:active::before {
+  background: linear-gradient(160deg, #2e3338, #15181a);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover {
+    filter: brightness(1.1);
+  }
+  .btn-ghost:hover {
+    color: #fff;
+  }
+  .btn-ghost:hover::before {
+    background: linear-gradient(160deg, #2e3338, #15181a);
+  }
+}
+
+/* Strong ease-out for transitions set with Tailwind's transition-* utilities. */
+@utility ease-out-strong {
+  transition-timing-function: var(--ease-out);
+}
+
+/* ---------- Chips ---------- */
+.chip {
+  @apply inline-flex items-center gap-1.5 border border-white/12 px-2.5 py-0.5 text-xs text-foreground/85;
+  background: rgb(255 255 255 / 0.03);
+}
+
+/* ---------- Rows: menu entries; a thorn and a lit bar when selected ---------- */
+.row {
+  position: relative;
+  display: grid;
+  align-items: baseline;
+  gap: 0 1.5rem;
+  padding: 0.9rem 1.25rem 0.9rem 2.25rem;
+  transition: background 150ms ease;
+}
+.row::before {
+  content: '';
+  position: absolute;
+  left: 0.85rem;
+  top: 1.25rem;
+  width: 0.9rem;
+  height: 0.7rem;
+  background: var(--chrome);
+  mask: var(--thorn) center / contain no-repeat;
+  opacity: 0;
+}
+/* Selected: keyboard focus, pointer hover, or a finger on it. */
+.row:focus-visible,
+.row:active {
+  background: linear-gradient(90deg, rgb(255 255 255 / 0.07), transparent 85%);
+  box-shadow: inset 2px 0 0 var(--secondary);
+  outline: none;
+}
+.row:focus-visible::before,
+.row:active::before {
+  opacity: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  .row:hover {
+    background: linear-gradient(90deg, rgb(255 255 255 / 0.07), transparent 85%);
+    box-shadow: inset 2px 0 0 var(--secondary);
+  }
+  .row:hover::before {
+    opacity: 1;
+  }
+}
+
+/* ---------- Motion ---------- */
+
+/* Glitch: a brief tear every few seconds.
+ * <span class="glitch" data-text="SAME TEXT">SAME TEXT</span> */
 .glitch {
   position: relative;
   display: inline-block;
@@ -158,18 +413,21 @@ body {
   inset: 0;
   pointer-events: none;
   opacity: 0;
+  -webkit-text-fill-color: currentColor;
 }
 .glitch::before {
   color: var(--secondary);
-  animation: glitch-a 5s steps(1) infinite;
+  animation: glitch-a 7s steps(1) infinite;
 }
 .glitch::after {
-  color: var(--foreground);
-  animation: glitch-b 5s steps(1) infinite;
+  color: #ffffff;
+  animation: glitch-b 7s steps(1) infinite;
 }
-.glitch:hover::before,
-.glitch:hover::after {
-  animation-duration: 0.6s;
+@media (hover: hover) and (pointer: fine) {
+  .glitch:hover::before,
+  .glitch:hover::after {
+    animation-duration: 0.6s;
+  }
 }
 @keyframes glitch-a {
   0%, 89%, 100% { opacity: 0; transform: none; clip-path: none; }
@@ -186,28 +444,9 @@ body {
   97% { opacity: 0; }
 }
 
-/* ---------- Rows: list items that invert on hover like a selected line ---------- */
-.row {
-  display: grid;
-  align-items: baseline;
-  gap: 0 1.5rem;
-  padding: 0.6rem 0.75rem;
-  margin: 0 -0.75rem;
-  border-bottom: 1px dashed var(--border);
-}
-.row:hover,
-.row:focus-visible {
-  background: var(--primary);
-  color: var(--background);
-  outline: none;
-}
-.row:hover .text-muted-foreground,
-.row:focus-visible .text-muted-foreground {
-  color: var(--background);
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .cursor,
+  .glint,
+  .pointer,
   .glitch::before,
   .glitch::after {
     animation: none;
@@ -222,26 +461,28 @@ body {
   .markdown > * + * {
     @apply mt-5;
   }
-  .markdown h1 {
-    @apply text-2xl font-bold text-foreground;
-  }
+  .markdown h1,
   .markdown h2,
   .markdown h3 {
-    @apply mt-12 font-semibold text-foreground uppercase tracking-widest;
+    @apply font-display font-semibold text-primary uppercase;
+  }
+  .markdown h1 {
+    @apply text-3xl;
   }
   .markdown h2 {
-    @apply text-sm;
+    @apply mt-14 flex items-center gap-3 text-2xl;
   }
   .markdown h3 {
-    @apply text-xs;
+    @apply mt-10 text-lg;
   }
   .markdown h2::before {
-    content: '## ';
-    color: var(--primary);
+    content: '';
+    @apply size-3 shrink-0;
+    background: var(--chrome);
+    mask: var(--sigil) center / contain no-repeat;
   }
-  .markdown h3::before {
-    content: '### ';
-    color: var(--primary);
+  .markdown strong {
+    @apply font-semibold text-primary;
   }
   .markdown ul {
     @apply pl-0;
@@ -249,43 +490,50 @@ body {
   .markdown ul > li {
     @apply relative list-none pl-6;
   }
-  /* Hugeicons ArrowRight02Icon, masked so it takes the primary color. */
   .markdown ul > li::before {
     content: '';
-    @apply absolute left-0 top-[0.25em] size-4 bg-primary;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18.5 12H5'/%3E%3Cpath d='M13 18s6-4.419 6-6-6-6-6-6'/%3E%3C/svg%3E")
-      no-repeat center / contain;
+    @apply absolute left-0 top-[0.55em] size-2.5;
+    background: var(--chrome);
+    mask: var(--sigil) center / contain no-repeat;
   }
   .markdown ol {
-    @apply list-decimal pl-6 marker:text-primary;
+    @apply list-decimal pl-6 marker:font-mono marker:text-muted-foreground;
   }
   .markdown li + li {
-    @apply mt-1;
+    @apply mt-1.5;
   }
   .markdown blockquote {
-    @apply border-l border-secondary pl-4 text-muted-foreground;
+    @apply font-display py-1 pl-5 text-xl italic text-foreground;
+    box-shadow: inset 2px 0 0 var(--secondary);
   }
   .markdown :not(pre) > code {
-    @apply bg-muted px-1.5 py-0.5 text-[0.9em] text-primary;
+    @apply border border-white/10 bg-white/5 px-1.5 py-0.5 text-[0.9em] text-primary;
   }
   .markdown pre {
-    @apply overflow-x-auto border border-border bg-card p-4 text-[13px];
+    @apply panel overflow-x-auto p-5 text-[13px];
   }
+  /* A hairline with the sigil star in the middle. */
   .markdown hr {
-    @apply border-dashed border-border;
+    @apply relative my-12 h-3 border-0;
+    background: var(--hairline) center / 100% 1px no-repeat;
+  }
+  .markdown hr::after {
+    content: '';
+    @apply absolute top-0 left-1/2 size-3 -translate-x-1/2;
+    background: var(--chrome);
+    mask: var(--sigil) center / contain no-repeat;
   }
   .markdown img {
-    @apply border border-border;
-    image-rendering: pixelated;
+    @apply border border-white/15;
   }
   .markdown table {
     @apply w-full border-collapse text-sm;
   }
   .markdown th,
   .markdown td {
-    @apply border border-dashed border-border px-3 py-2 text-left;
+    @apply border-b border-white/10 px-3 py-2 text-left;
   }
   .markdown th {
-    @apply text-xs uppercase tracking-widest text-muted-foreground;
+    @apply font-label text-muted-foreground;
   }
 }

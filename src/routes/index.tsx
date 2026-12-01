@@ -1,135 +1,134 @@
-import { Download01Icon } from "@hugeicons/core-free-icons";
+import { Download01Icon, Mail01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { createFileRoute } from "@tanstack/react-router";
-import { siGithub, siInstagram, siProtonmail } from "simple-icons";
+import { HeroTitle } from "@/components/hero-title";
 import { MarkdownContent } from "@/components/markdown";
-import { Glitch, Prompt } from "@/components/terminal";
-import { type BrandGlyph, BrandIcon } from "@/components/ui/brand-icon";
-import { siLinkedin } from "@/components/ui/brand-icons";
+import { SectionHeading } from "@/components/section-heading";
+import { Sigil } from "@/components/sigil/sigil";
+import { SigilDivider } from "@/components/sigil/sigil-divider";
+import { BrandIcon } from "@/components/ui/brand-icon";
 import { Link } from "@/components/ui/link";
 import { getSummary } from "@/lib/content";
+import { EMAIL, RESUME_URL, ROLES, SOCIAL } from "@/lib/profile";
 import { SITE, seo } from "@/lib/site";
 import { useReveal } from "@/lib/use-reveal";
+import Abilities from "./-components/abilities";
 import Jobs from "./-components/jobs";
-import Usage from "./-components/usage";
-
-const resumeFiles = Object.keys(import.meta.glob("/static/*.pdf"));
-const RESUME_URL: string | null =
-  resumeFiles[0]?.replace(/^\/static/, "") ?? null;
-const ROLES = ["software engineer", "ui/ux designer", "design engineer"];
-const CONTACT: { label: string; href: string; icon: BrandGlyph }[] = [
-  {
-    label: "altanbagana@protonmail.com",
-    href: "mailto:altanbagana@protonmail.com",
-    icon: siProtonmail,
-  },
-  {
-    label: "github.com/altanbgn",
-    href: "https://github.com/altanbgn",
-    icon: siGithub,
-  },
-  {
-    label: "instagram.com/kuja_amano",
-    href: "https://www.instagram.com/kuja_amano",
-    icon: siInstagram,
-  },
-  {
-    label: "linkedin.com/in/altanbgn",
-    href: "https://www.linkedin.com/in/altanbgn",
-    icon: siLinkedin,
-  },
-];
 
 export const Route = createFileRoute("/")({
-  loader: () => ({ summary: getSummary() }),
-  head: () =>
-    seo({
-      title: SITE.title,
-      description: SITE.description,
-      path: "/",
-      type: "profile",
-    }),
-  component: Home,
+	loader: () => ({ summary: getSummary() }),
+	head: () =>
+		seo({
+			title: SITE.title,
+			description: SITE.description,
+			path: "/",
+			type: "profile",
+		}),
+	component: Home,
 });
 
 function Home() {
-  const { summary } = Route.useLoaderData();
-  const scope = useReveal();
+	const { summary } = Route.useLoaderData();
+	const scope = useReveal();
 
-  return (
-    <div ref={scope} className="flex max-w-2xl flex-col gap-20">
-      <section className="flex flex-col gap-6">
-        <Prompt>{"whoami"}</Prompt>
-        <h1
-          data-reveal
-          className="text-[clamp(2.25rem,9vw,5rem)] font-bold uppercase leading-[0.9] tracking-tight"
-        >
-          <Glitch>{"Altanbagana"}</Glitch>
-        </h1>
-        <p
-          data-reveal
-          className="flex flex-wrap gap-x-3 gap-y-1 text-base md:text-lg"
-        >
-          {ROLES.map((role, i) => (
-            <span key={role} className="flex gap-3">
-              {i > 0 && (
-                <span aria-hidden className="text-secondary">
-                  {"/"}
-                </span>
-              )}
-              <span data-scramble={0.3 + i * 0.25}>{role}</span>
-            </span>
-          ))}
-        </p>
-        <div data-reveal className="max-w-prose">
-          <MarkdownContent document={summary} />
-        </div>
-        <div
-          data-reveal
-          className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-3"
-        >
-          {RESUME_URL && (
-            <Link
-              variant="solid"
-              to={RESUME_URL}
-              reloadDocument
-              download="altanbagana-resume.pdf"
-              className="inline-flex items-center gap-2"
-            >
-              <HugeiconsIcon
-                icon={Download01Icon}
-                size={16}
-                strokeWidth={2}
-                aria-hidden
-              />
-              {"resume.pdf"}
-            </Link>
-          )}
-          {CONTACT.map((c) => (
-            <Link
-              key={c.href}
-              to={c.href}
-              aria-label={c.label}
-              title={c.label}
-              className="inline-flex size-9 items-center justify-center no-underline"
-            >
-              <BrandIcon icon={c.icon} className="size-5" />
-            </Link>
-          ))}
-        </div>
-      </section>
+	return (
+		<div ref={scope} className="flex max-w-2xl flex-col gap-16 md:gap-20">
+			<section aria-label="Introduction" className="flex flex-col gap-7">
+				<p
+					data-reveal
+					className="font-label flex items-center gap-3 text-muted-foreground"
+				>
+					<span aria-hidden className="sigil sigil-live size-2.5" />
+					{"profile"}
+					<span aria-hidden className="h-px w-16 bg-white/15" />
+				</p>
 
-      <section className="flex flex-col gap-4">
-        <Prompt>{"cat experience.log"}</Prompt>
-        <ol className="border-t border-dashed border-border">
-          <Jobs />
-        </ol>
-      </section>
+				{/* The sigil is centred on the name itself, not the column. */}
+				<div className="relative isolate w-fit max-w-full">
+					<Sigil className="absolute top-1/2 left-1/2 -z-10 aspect-[4/5] h-[28rem] -translate-x-1/2 -translate-y-1/2 opacity-30 md:h-[40rem]" />
+					{/* Negative margin cancels the trailing letter-spacing so the name, not its box, is centred. */}
+					<HeroTitle className="-mr-[0.08em] text-[clamp(2.25rem,9vw,5rem)] font-medium leading-[0.95]">
+						{"Altanbagana"}
+					</HeroTitle>
+				</div>
 
-      <section className="flex flex-col gap-4">
-        <Prompt>{"altanbagana --help"}</Prompt>
-        <Usage />
-      </section>
-    </div>
-  );
+				<p
+					data-reveal
+					className="font-label flex flex-wrap items-center gap-x-4 gap-y-2 text-foreground"
+				>
+					{ROLES.map((role, i) => (
+						<span key={role} className="flex items-center gap-4">
+							{i > 0 && <span aria-hidden className="sigil size-2" />}
+							<span data-scramble={0.3 + i * 0.25}>{role}</span>
+						</span>
+					))}
+				</p>
+
+				<div data-reveal className="max-w-prose">
+					<MarkdownContent document={summary} />
+				</div>
+
+				<div data-reveal className="flex flex-wrap items-center gap-3">
+					{RESUME_URL && (
+						<Link
+							variant="solid"
+							to={RESUME_URL}
+							reloadDocument
+							download="altanbagana-resume.pdf"
+						>
+							<HugeiconsIcon
+								icon={Download01Icon}
+								size={15}
+								strokeWidth={2}
+								aria-hidden
+							/>
+							{"résumé"}
+						</Link>
+					)}
+					<Link variant="ghost" to={EMAIL.href} title={EMAIL.label}>
+						<HugeiconsIcon
+							icon={Mail01Icon}
+							size={15}
+							strokeWidth={2}
+							aria-hidden
+						/>
+						{"email"}
+					</Link>
+					<span
+						aria-hidden
+						className="mx-1 hidden h-6 w-px bg-white/15 sm:block"
+					/>
+					{SOCIAL.map((c) => (
+						<Link
+							key={c.href}
+							to={c.href}
+							aria-label={c.label}
+							title={c.label}
+							variant="icon"
+						>
+							<BrandIcon icon={c.icon} className="size-4" />
+						</Link>
+					))}
+				</div>
+			</section>
+
+			<SigilDivider />
+
+			<section aria-labelledby="experience" className="flex flex-col gap-6">
+				<SectionHeading index="01" id="experience">
+					{"experience"}
+				</SectionHeading>
+				<Jobs />
+			</section>
+
+			<SigilDivider />
+
+			<section aria-labelledby="abilities" className="flex flex-col gap-6">
+				<SectionHeading index="02" id="abilities">
+					{"abilities"}
+				</SectionHeading>
+				<Abilities />
+			</section>
+		</div>
+	);
 }

@@ -1,19 +1,10 @@
 import type { MarkdownDocument } from "@tanstack/markdown";
 import { Markdown, type MarkdownComponents } from "@tanstack/markdown/react";
-import { Link } from "@/components/ui/link";
+import { MarkdownLink } from "@/components/markdown-link";
 
-/** Relative links, fragments and these schemes are allowed; anything else (e.g. `javascript:`) is dropped. */
-const SAFE_HREF = /^(?:https?:|mailto:|tel:|\/|#|\.{0,2}\/|[^:]*$)/i;
+const components = { a: MarkdownLink } satisfies MarkdownComponents;
 
-const components = {
-	a: ({ href, ...props }) =>
-		href && SAFE_HREF.test(href.trim()) ? (
-			<Link to={href} {...props} />
-		) : (
-			<span {...props} />
-		),
-} satisfies MarkdownComponents;
-
+/** Renders a parsed Markdown document with the site's prose styles (`.markdown` in styles.css). */
 export function MarkdownContent({ document }: { document: MarkdownDocument }) {
 	return (
 		<div className="markdown">
