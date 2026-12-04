@@ -64,7 +64,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       <head>
         <HeadContent />
       </head>
-      <body className="crt">
+      <body>
         <div className="flex min-h-dvh flex-col">
           <div className="mx-auto grid w-full max-w-5xl flex-1 gap-12 px-4 py-10 md:grid-cols-[160px_1fr] md:gap-16 md:px-8 md:py-16">
             <Nav />
