@@ -3,7 +3,7 @@ import { parseMarkdown } from '@tanstack/markdown/parser'
 import summarySource from '/src/contents/summary.md?raw'
 
 // Raw file contents, bundled at build time by Vite.
-const blogSources = import.meta.glob<string>('/src/contents/blogs/*.mdx', {
+const blogSources = import.meta.glob<string>('/src/contents/blogs/*.md', {
   query: '?raw',
   import: 'default',
   eager: true,
