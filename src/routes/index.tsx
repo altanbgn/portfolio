@@ -68,7 +68,7 @@ function Home() {
         </h1>
         <p
           data-reveal
-          className="flex flex-wrap gap-x-3 gap-y-1 text-base md:text-lg"
+          className="flex flex-wrap gap-x-3 gap-y-1 text-sm md:text-lg"
         >
           {ROLES.map((role, i) => (
             <span key={role} className="flex gap-3">
